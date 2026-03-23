@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VectorVault Studio — Design. Fashion. Educate.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --charcoal: #1A1A1A;
+    --charcoal-2: #242424;
+    --charcoal-3: #2E2E2E;
+    --charcoal-4: #3A3A3A;
+    --white: #F5F0E8;
+    --white-dim: #C8C0B0;
+    --accent: #C9A84C;
+    --danger: #E05C5C;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--charcoal);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal-2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(26,26,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: padding .3s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700;
+    color: var(--charcoal); flex-shrink: 0;
+  }
+  .nav-logo .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; color: var(--white);
+    line-height: 1.1;
+  }
+  .nav-logo .logo-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; color: var(--gold); letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--white-dim);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cart-btn {
+    position: relative; cursor: pointer;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border: none; color: var(--charcoal);
+    padding: 10px 22px; border-radius: 2px;
+    font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: transform .2s, box-shadow .2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-cart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+  .cart-badge {
+    position: absolute; top: -8px; right: -8px;
+    background: var(--danger); color: #fff;
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    display: none;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 40%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-2) 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    position: relative; z-index: 1;
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 110px); font-weight: 900;
+    line-height: .95; color: var(--white);
+    position: relative; z-index: 1;
+    animation: fadeUp .8s .1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px; font-weight: 300; color: var(--white-dim);
+    max-width: 560px; margin: 28px auto 48px;
+    line-height: 1.7; position: relative; z-index: 1;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    position: relative; z-index: 1;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--charcoal); padding: 16px 36px;
+    font-family: 'Space Mono', monospace; font-size: 13px;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    border: none; cursor: pointer; border-radius: 2px;
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(201,168,76,0.45); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white); padding: 15px 36px;
+    font-family: 'Space Mono', monospace; font-size: 13px;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.5); cursor: pointer; border-radius: 2px;
+    transition: all .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 60px; justify-content: center; margin-top: 80px;
+    position: relative; z-index: 1;
+    animation: fadeUp .8s .4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900; color: var(--gold);
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white-dim); margin-top: 4px;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section { padding: 100px 48px; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 54px); font-weight: 700;
+    color: var(--white); line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px auto 0;
+  }
+
+  /* ─── PRODUCT GRID ─── */
+  .product-filters {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .filter-btn {
+    padding: 8px 24px; background: transparent;
+    border: 1px solid rgba(201,168,76,0.3); color: var(--white-dim);
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--gold); color: var(--charcoal);
+    border-color: var(--gold);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px; max-width: 1300px; margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--charcoal-2);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 4px; overflow: hidden;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.2);
+  }
+
+  .product-image {
+    height: 220px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-image .img-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; transition: transform .4s;
+  }
+  .product-card:hover .img-bg { transform: scale(1.1); }
+
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--gold); color: var(--charcoal);
+    font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .product-badge.digital { background: #5C8EE0; color: #fff; }
+  .product-badge.course { background: #5CE08A; color: var(--charcoal); }
+  .product-badge.fashion { background: var(--gold); }
+  .product-badge.service { background: #E05C8E; color: #fff; }
+
+  .product-body { padding: 20px; }
+  .product-cat {
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-dark); margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: var(--white);
+    margin-bottom: 8px; line-height: 1.2;
+  }
+  .product-desc {
+    font-size: 13px; color: var(--white-dim);
+    line-height: 1.6; margin-bottom: 20px;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px; font-weight: 700; color: var(--gold);
+  }
+  .product-price span {
+    font-size: 11px; color: var(--white-dim);
+    font-weight: 400; display: block;
+  }
+
+  .add-to-cart {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--charcoal); border: none;
+    padding: 10px 18px; border-radius: 2px;
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .add-to-cart:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+  .add-to-cart.added {
+    background: linear-gradient(135deg, #5CE08A, #3ABB68);
+  }
+
+  /* ─── SERVICES ─── */
+  .services-section { background: var(--charcoal-2); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px; max-width: 1300px; margin: 0 auto;
+  }
+  .service-card {
+    background: var(--charcoal-3);
+    padding: 40px 32px; border: 1px solid rgba(201,168,76,0.08);
+    transition: all .3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: var(--charcoal-4); }
+
+  .service-icon { font-size: 40px; margin-bottom: 20px; }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--white);
+    margin-bottom: 12px;
+  }
+  .service-desc { font-size: 14px; color: var(--white-dim); line-height: 1.7; margin-bottom: 20px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .service-tag {
+    background: rgba(201,168,76,0.1); color: var(--gold);
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+  }
+
+  /* ─── ACADEMY SECTION ─── */
+  .academy-section {
+    background: linear-gradient(135deg, var(--charcoal-2) 0%, var(--charcoal) 100%);
+    position: relative; overflow: hidden;
+  }
+  .academy-section::before {
+    content: 'ACADEMY';
+    position: absolute; right: -40px; top: 50%; transform: translateY(-50%) rotate(90deg);
+    font-family: 'Playfair Display', serif; font-size: 180px;
+    color: rgba(201,168,76,0.03); font-weight: 900;
+    pointer-events: none; white-space: nowrap;
+  }
+
+  .academy-layout {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .academy-info .badge {
+    display: inline-block;
+    background: rgba(92,142,224,0.15); color: #5C8EE0;
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 2px; margin-bottom: 24px;
+  }
+  .academy-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px); font-weight: 900;
+    color: var(--white); margin-bottom: 20px; line-height: 1.1;
+  }
+  .academy-info h2 em { font-style: italic; color: var(--gold); }
+  .academy-info p { font-size: 15px; color: var(--white-dim); line-height: 1.8; margin-bottom: 32px; }
+
+  .course-card-featured {
+    background: var(--charcoal-2);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 6px; overflow: hidden;
+  }
+  .course-header {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+    padding: 32px; text-align: center;
+  }
+  .course-header .course-icon { font-size: 52px; margin-bottom: 12px; }
+  .course-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--charcoal);
+  }
+  .course-body { padding: 28px; }
+  .course-meta { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+  .course-meta-item {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    color: var(--white-dim); letter-spacing: 1px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .course-meta-item span { color: var(--gold); }
+  .course-features { list-style: none; margin-bottom: 28px; }
+  .course-features li {
+    padding: 10px 0; border-bottom: 1px solid rgba(201,168,76,0.08);
+    font-size: 14px; color: var(--white-dim);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .course-features li::before { content: '✦'; color: var(--gold); font-size: 10px; }
+  .course-price-row {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .course-price { font-family: 'Space Mono', monospace; }
+  .course-price .amount { font-size: 28px; font-weight: 700; color: var(--gold); }
+  .course-price .label { font-size: 10px; color: var(--white-dim); letter-spacing: 1px; }
+
+  /* ─── ABOUT STRIP ─── */
+  .about-strip {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+    padding: 80px 48px; text-align: center;
+  }
+  .about-strip h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 60px); font-weight: 900;
+    color: var(--charcoal); margin-bottom: 16px;
+  }
+  .about-strip p {
+    font-size: 16px; color: rgba(26,26,26,0.75);
+    max-width: 600px; margin: 0 auto 36px; line-height: 1.7;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal-2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 60px 48px 40px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    max-width: 1300px; margin: 0 auto 48px;
+  }
+  .footer-brand p { font-size: 14px; color: var(--white-dim); line-height: 1.8; margin: 16px 0 24px; }
+  .footer-col h4 {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { font-size: 14px; color: var(--white-dim); text-decoration: none; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 32px; border-top: 1px solid rgba(201,168,76,0.08);
+    max-width: 1300px; margin: 0 auto;
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: rgba(200,192,176,0.4); flex-wrap: wrap; gap: 12px;
+  }
+
+  /* ─── CART DRAWER ─── */
+  .cart-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.7); opacity: 0;
+    pointer-events: none; transition: opacity .3s;
+    backdrop-filter: blur(4px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed; right: 0; top: 0; bottom: 0; z-index: 2001;
+    width: 420px; max-width: 100vw;
+    background: var(--charcoal-2);
+    border-left: 1px solid rgba(201,168,76,0.2);
+    transform: translateX(100%); transition: transform .4s cubic-bezier(.25,1,.5,1);
+    display: flex; flex-direction: column;
+    box-shadow: -20px 0 60px rgba(0,0,0,0.5);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--white);
+  }
+  .cart-close {
+    background: none; border: none; color: var(--white-dim);
+    font-size: 24px; cursor: pointer; transition: color .2s;
+    line-height: 1;
+  }
+  .cart-close:hover { color: var(--gold); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+
+  .cart-empty {
+    text-align: center; padding: 60px 0;
+    color: var(--white-dim); font-size: 14px;
+  }
+  .cart-empty .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: .5; }
+
+  .cart-item {
+    display: flex; gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    animation: fadeUp .3s ease;
+  }
+  .cart-item-icon {
+    width: 60px; height: 60px; flex-shrink: 0;
+    background: var(--charcoal-3); border-radius: 3px;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .cart-item-price { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--gold); }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px;
+  }
+  .qty-btn {
+    width: 24px; height: 24px; background: var(--charcoal-4);
+    border: 1px solid rgba(201,168,76,0.2); color: var(--white);
+    border-radius: 2px; cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .qty-btn:hover { background: var(--gold); color: var(--charcoal); border-color: var(--gold); }
+  .qty-num { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--white); min-width: 20px; text-align: center; }
+  .cart-item-remove {
+    background: none; border: none; color: rgba(200,192,176,0.3);
+    cursor: pointer; font-size: 18px; transition: color .2s; align-self: flex-start;
+  }
+  .cart-item-remove:hover { color: var(--danger); }
+
+  .cart-footer {
+    padding: 20px 28px 28px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .cart-total {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .cart-total-label { font-size: 14px; color: var(--white-dim); }
+  .cart-total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; color: var(--gold);
+  }
+  .cart-total-currency { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--white-dim); }
+
+  .whatsapp-btn {
+    width: 100%; padding: 18px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff; border: none; border-radius: 4px;
+    font-family: 'Space Mono', monospace; font-size: 13px;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
+  .whatsapp-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--charcoal-3); color: var(--white);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 14px 28px; border-radius: 3px;
+    font-family: 'Space Mono', monospace; font-size: 12px;
+    letter-spacing: 1px; z-index: 3000;
+    transition: transform .4s cubic-bezier(.25,1,.5,1);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .section { padding: 80px 24px; }
+    .academy-layout { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .cart-drawer { width: 100vw; }
+    .hero-stats { gap: 24px; }
+  }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; box-shadow: 0 8px 24px rgba(37,211,102,0.5);
+    cursor: pointer; text-decoration: none;
+    animation: pulse 2.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.8), 0 0 0 12px rgba(37,211,102,0.1); }
+  }
+
+  /* hidden product filter */
+  .product-card.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">V</div>
+    <div>
+      <div class="logo-text">VectorVault Studio</div>
+      <div class="logo-sub">Design · Fashion · Educate</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Store</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#academy">Academy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart-btn" onclick="openCart()">
+    🛒 Cart
+    <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <p class="hero-eyebrow">✦ Bangladesh's Creative Powerhouse ✦</p>
+  <h1 class="hero-title">Where Vectors<br>Meet <em>Vision</em></h1>
+  <p class="hero-sub">Premium graphic design, fashion products, digital templates & professional design education — all under one studio roof.</p>
+  <div class="hero-ctas">
+    <a href="#products" class="btn-gold">Shop Now</a>
+    <a href="#academy" class="btn-outline">Explore Academy</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products Delivered</div></div>
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Service Categories</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Course Lessons</div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Our Store</span>
+    <h2 class="section-title">Shop Our <em>Collections</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="product-filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('digital', this)">Digital Design</button>
+    <button class="filter-btn" onclick="filterProducts('fashion', this)">Fashion</button>
+    <button class="filter-btn" onclick="filterProducts('service', this)">Design Services</button>
+    <button class="filter-btn" onclick="filterProducts('course', this)">Courses</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    <!-- DIGITAL PRODUCTS -->
+    <div class="product-card" data-cat="digital">
+      <div class="product-image" style="background:linear-gradient(135deg,#1A1A2E,#16213E)">
+        <div class="img-bg">🎨</div>
+        <span class="product-badge digital">Digital</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Logo Design</div>
+        <div class="product-name">Professional Logo Template Pack</div>
+        <div class="product-desc">10 premium editable logo templates for businesses, startups & brands. Delivered as JPEG & PNG.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 499<span>one-time</span></div>
+          <button class="add-to-cart" onclick="addToCart('Logo Template Pack', 499, '🎨', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="digital">
+      <div class="product-image" style="background:linear-gradient(135deg,#1A2E1A,#162116)">
+        <div class="img-bg">💼</div>
+        <span class="product-badge digital">Digital</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Business Card</div>
+        <div class="product-name">Business Card Template Bundle</div>
+        <div class="product-desc">20 modern, print-ready business card designs. Professional layouts for any industry.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 349<span>one-time</span></div>
+          <button class="add-to-cart" onclick="addToCart('Business Card Bundle', 349, '💼', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="digital">
+      <div class="product-image" style="background:linear-gradient(135deg,#2E1A2E,#211621)">
+        <div class="img-bg">📱</div>
+        <span class="product-badge digital">Digital</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Social Media</div>
+        <div class="product-name">Social Media Template Kit</div>
+        <div class="product-desc">50+ social media post templates for Instagram, Facebook & YouTube — fully editable.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 599<span>one-time</span></div>
+          <button class="add-to-cart" onclick="addToCart('Social Media Kit', 599, '📱', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="digital">
+      <div class="product-image" style="background:linear-gradient(135deg,#2E2A1A,#21201A)">
+        <div class="img-bg">🖥️</div>
+        <span class="product-badge digital">Digital</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">UI Design</div>
+        <div class="product-name">UI Component Kit — Pro Edition</div>
+        <div class="product-desc">100+ UI components including buttons, forms, cards, dashboards. Ready-to-use design system.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 799<span>one-time</span></div>
+          <button class="add-to-cart" onclick="addToCart('UI Component Kit', 799, '🖥️', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASHION PRODUCTS -->
+    <div class="product-card" data-cat="fashion">
+      <div class="product-image" style="background:linear-gradient(135deg,#2A1A12,#1A1208)">
+        <div class="img-bg">👕</div>
+        <span class="product-badge fashion">Fashion</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Clothing</div>
+        <div class="product-name">VectorVault Graphic Tee</div>
+        <div class="product-desc">Premium cotton tee featuring exclusive VectorVault original artwork. Unisex sizing available.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 650<span>per piece</span></div>
+          <button class="add-to-cart" onclick="addToCart('VV Graphic Tee', 650, '👕', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="fashion">
+      <div class="product-image" style="background:linear-gradient(135deg,#1A1224,#120818)">
+        <div class="img-bg">👜</div>
+        <span class="product-badge fashion">Fashion</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Accessories</div>
+        <div class="product-name">Designer Tote Bag</div>
+        <div class="product-desc">Canvas tote with bold vector artwork. Durable, eco-friendly and stylish for everyday use.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 450<span>per piece</span></div>
+          <button class="add-to-cart" onclick="addToCart('Designer Tote Bag', 450, '👜', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="fashion">
+      <div class="product-image" style="background:linear-gradient(135deg,#12241A,#081812)">
+        <div class="img-bg">🧢</div>
+        <span class="product-badge fashion">Fashion</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Accessories</div>
+        <div class="product-name">VV Embroidered Cap</div>
+        <div class="product-desc">Premium embroidered baseball cap with VectorVault Studio logo. Adjustable fit, unisex style.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 380<span>per piece</span></div>
+          <button class="add-to-cart" onclick="addToCart('Embroidered Cap', 380, '🧢', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="product-card" data-cat="service">
+      <div class="product-image" style="background:linear-gradient(135deg,#1A0A24,#120818)">
+        <div class="img-bg">✏️</div>
+        <span class="product-badge service">Service</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Design Service</div>
+        <div class="product-name">Custom Logo Design</div>
+        <div class="product-desc">Unique brand identity crafted for your business. Includes 3 concepts, unlimited revisions. JPEG & PNG delivery.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 2,000<span>promotional</span></div>
+          <button class="add-to-cart" onclick="addToCart('Custom Logo Design', 2000, '✏️', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="service">
+      <div class="product-image" style="background:linear-gradient(135deg,#241A0A,#181208)">
+        <div class="img-bg">🌐</div>
+        <span class="product-badge service">Service</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Web Design</div>
+        <div class="product-name">Website UI/UX Design</div>
+        <div class="product-desc">Complete website design with wireframes, mockups and responsive layouts for your business or startup.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 5,000<span>starting from</span></div>
+          <button class="add-to-cart" onclick="addToCart('Website UI/UX Design', 5000, '🌐', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="service">
+      <div class="product-image" style="background:linear-gradient(135deg,#0A241A,#081812)">
+        <div class="img-bg">📊</div>
+        <span class="product-badge service">Service</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Branding</div>
+        <div class="product-name">Full Brand Identity Package</div>
+        <div class="product-desc">Logo, business card, letterhead, social media kit and brand style guide — complete brand package.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 8,500<span>full package</span></div>
+          <button class="add-to-cart" onclick="addToCart('Brand Identity Package', 8500, '📊', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE -->
+    <div class="product-card" data-cat="course">
+      <div class="product-image" style="background:linear-gradient(135deg,#0A1A24,#081218)">
+        <div class="img-bg">🎓</div>
+        <span class="product-badge course">Course</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">E-Learning</div>
+        <div class="product-name">Professional Business Card Design</div>
+        <div class="product-desc">10-lesson comprehensive course covering design principles, CMYK/RGB, typography, and print production.</div>
+        <div class="product-footer">
+          <div class="product-price">৳ 999<span>full course</span></div>
+          <button class="add-to-cart" onclick="addToCart('Business Card Design Course', 999, '🎓', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="services">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ What We Offer</span>
+    <h2 class="section-title">Our <em>Expertise</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Graphic Design</div>
+      <div class="service-desc">From logos to full brand identities, we craft visual identities that communicate your brand's essence with precision and artistry.</div>
+      <div class="service-tags">
+        <span class="service-tag">Logo Design</span>
+        <span class="service-tag">Branding</span>
+        <span class="service-tag">Print Design</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👗</div>
+      <div class="service-name">Fashion & Merchandise</div>
+      <div class="service-desc">Premium clothing and accessories featuring original vector artwork. Where graphic design meets everyday fashion.</div>
+      <div class="service-tags">
+        <span class="service-tag">T-Shirts</span>
+        <span class="service-tag">Accessories</span>
+        <span class="service-tag">Custom Merch</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📐</div>
+      <div class="service-name">Digital Templates</div>
+      <div class="service-desc">Ready-to-use design templates for businesses — business cards, social media, UI kits, and logo packs.</div>
+      <div class="service-tags">
+        <span class="service-tag">Social Media</span>
+        <span class="service-tag">UI Kits</span>
+        <span class="service-tag">Business Cards</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <div class="service-name">Web Design & Dev</div>
+      <div class="service-desc">Frontend design and WordPress development. We build stunning, functional websites tailored to your goals.</div>
+      <div class="service-tags">
+        <span class="service-tag">WordPress</span>
+        <span class="service-tag">UI/UX</span>
+        <span class="service-tag">Blogger</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <div class="service-name">Design Education</div>
+      <div class="service-desc">Professional design courses through VectorVault Studio Academy — learn the craft that powers modern visual communication.</div>
+      <div class="service-tags">
+        <span class="service-tag">Online Courses</span>
+        <span class="service-tag">Certificates</span>
+        <span class="service-tag">Tutor LMS</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖋️</div>
+      <div class="service-name">Freelance Design</div>
+      <div class="service-desc">Custom freelance projects — from a single business card to a complete brand overhaul. Fast turnaround, premium quality.</div>
+      <div class="service-tags">
+        <span class="service-tag">Custom Work</span>
+        <span class="service-tag">Fast Delivery</span>
+        <span class="service-tag">Revisions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMY -->
+<section class="section academy-section" id="academy">
+  <div class="academy-layout">
+    <div class="academy-info">
+      <span class="badge">🎓 VectorVault Studio Academy</span>
+      <h2>Learn Design from a <em>Professional</em></h2>
+      <p>Our e-learning platform on WordPress + Tutor LMS offers structured, professional design courses. Start with our flagship course on Business Card Design and build your career in graphic design.</p>
+      <a href="https://vectorvaultstudio.infinityfree.me" target="_blank" class="btn-gold">Visit Academy →</a>
+    </div>
+    <div class="course-card-featured">
+      <div class="course-header">
+        <div class="course-icon">💼</div>
+        <h3>Professional Business Card Design</h3>
+      </div>
+      <div class="course-body">
+        <div class="course-meta">
+          <div class="course-meta-item"><span>📚</span> 10 Lessons</div>
+          <div class="course-meta-item"><span>🎯</span> Beginner–Pro</div>
+          <div class="course-meta-item"><span>🏆</span> Certificate</div>
+          <div class="course-meta-item"><span>📱</span> bKash Payment</div>
+        </div>
+        <ul class="course-features">
+          <li>CMYK vs RGB — print & digital profiles</li>
+          <li>Typography for business cards</li>
+          <li>Layout & composition principles</li>
+          <li>Print production & bleed settings</li>
+          <li>Professional software workflow</li>
+          <li>Real client project practice</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price">
+            <div class="label">FULL COURSE</div>
+            <div class="amount">৳ 999</div>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('Business Card Design Course', 999, '🎓', this)">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-strip" id="contact">
+  <h2>Let's Build Something Great</h2>
+  <p>Based in Bangladesh, VectorVault Studio serves clients across the country and globally. Reach out on WhatsApp for instant consultation, custom orders, and collaborations.</p>
+  <a href="https://wa.me/8801616389006?text=Hello%20VectorVault%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" class="btn-outline" style="border-color:var(--charcoal);color:var(--charcoal)">
+    💬 Chat on WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:0;">
+        <div class="logo-icon">V</div>
+        <div>
+          <div class="logo-text">VectorVault Studio</div>
+          <div class="logo-sub">Design · Fashion · Educate</div>
+        </div>
+      </a>
+      <p>Bangladesh's creative studio for premium graphic design, fashion merchandise, digital templates and professional design education.</p>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);">📞 +880 1616 389006</div>
+    </div>
+    <div class="footer-col">
+      <h4>Store</h4>
+      <ul>
+        <li><a href="#products">Logo Templates</a></li>
+        <li><a href="#products">Business Cards</a></li>
+        <li><a href="#products">Social Media Kits</a></li>
+        <li><a href="#products">UI Kits</a></li>
+        <li><a href="#products">Fashion Items</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Custom Logo Design</a></li>
+        <li><a href="#services">Brand Identity</a></li>
+        <li><a href="#services">Web Design</a></li>
+        <li><a href="#services">Freelance Projects</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Academy</h4>
+      <ul>
+        <li><a href="https://vectorvaultstudio.infinityfree.me" target="_blank">Academy Platform</a></li>
+        <li><a href="#academy">Business Card Course</a></li>
+        <li><a href="#academy">Certificates</a></li>
+        <li><a href="https://wa.me/8801616389006" target="_blank">Enroll via WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 VectorVault Studio. All rights reserved.</span>
+    <span>Made with ✦ in Bangladesh</span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <div>Your cart is empty.<br>Add some products to get started.</div>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <div>
+        <div class="cart-total-label">Order Total</div>
+        <div class="cart-total-currency">BDT (Bangladeshi Taka)</div>
+      </div>
+      <div class="cart-total-amount" id="cartTotal">৳0</div>
+    </div>
+    <button class="whatsapp-btn" onclick="checkoutWhatsApp()">
+      <span>💬</span> Checkout via WhatsApp
+    </button>
+    <div style="margin-top:12px;font-family:'Space Mono',monospace;font-size:10px;color:rgba(200,192,176,0.4);text-align:center;letter-spacing:1px;">
+      Bank transfer payment · Fast delivery
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ Added to cart!</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/8801616389006" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // ─── CART STATE ───
+  let cart = [];
+
+  function addToCart(name, price, icon, btn) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ name, price, icon, qty: 1 });
+    }
+
+    // Button feedback
+    const orig = btn.textContent;
+    btn.textContent = '✓ Added!';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('added'); }, 1500);
+
+    updateCart();
+    showToast(`${name} added to cart`);
+    openCart();
+  }
+
+  function removeFromCart(idx) {
+    cart.splice(idx, 1);
+    updateCart();
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) removeFromCart(idx);
+    else updateCart();
+  }
+
+  function updateCart() {
+    const badge = document.getElementById('cartBadge');
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+
+    // Badge
+    if (count > 0) { badge.style.display = 'flex'; badge.textContent = count; }
+    else badge.style.display = 'none';
+
+    // Items
+    const itemsEl = document.getElementById('cartItems');
+    const footerEl = document.getElementById('cartFooter');
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><div>Your cart is empty.<br>Add some products to get started.</div></div>`;
+      footerEl.style.display = 'none';
+    } else {
+      itemsEl.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${item.icon}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">৳ ${(item.price * item.qty).toLocaleString()}</div>
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="changeQty(${i}, -1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i})">×</button>
+        </div>
+      `).join('');
+      footerEl.style.display = 'block';
+      document.getElementById('cartTotal').textContent = `৳ ${total.toLocaleString()}`;
+    }
+  }
+
+  function checkoutWhatsApp() {
+    if (cart.length === 0) return;
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const lines = cart.map(i => `• ${i.name} x${i.qty} — ৳${(i.price*i.qty).toLocaleString()}`).join('\n');
+    const msg = `Hello VectorVault Studio! 🎨\n\nI'd like to place an order:\n\n${lines}\n\n*Total: ৳${total.toLocaleString()} BDT*\n\nPlease confirm and share payment details. Thank you!`;
+    const url = `https://wa.me/8801616389006?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✦ ' + msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ─── FILTER ───
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) card.classList.remove('hidden');
+      else card.classList.add('hidden');
+    });
+  }
+
+  // ─── NAV SHRINK ───
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) nav.style.padding = '12px 48px';
+    else nav.style.padding = '18px 48px';
+  });
+</script>
+</body>
+</html>
